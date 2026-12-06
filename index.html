@@ -79,6 +79,8 @@
       padding: 9px 14px;
       font-weight: 600;
       transition: background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      display: inline-block;
     }
 
     .btn-primary {
@@ -330,7 +332,6 @@
       margin-bottom: 4px;
     }
 
-    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -428,15 +429,15 @@
       <form id="sellForm" class="sell-form">
         <div>
           <label for="sellIsbn">ISBN</label>
-          <input id="sellIsbn" type="text" placeholder="e.g. 9780729544351" required />
+          <input id="sellIsbn" name="isbn" type="text" placeholder="e.g. 9780729544351" required />
         </div>
         <div>
           <label for="sellTitle">Book Title &amp; Edition</label>
-          <input id="sellTitle" type="text" placeholder="e.g. Talley & O'Connor Clinical Exam, 9th ed" required />
+          <input id="sellTitle" name="book_title" type="text" placeholder="e.g. Talley & O'Connor Clinical Exam, 9th ed" required />
         </div>
         <div>
           <label for="sellCondition">Condition</label>
-          <select id="sellCondition">
+          <select id="sellCondition" name="condition">
             <option value="Like New (minimal/no markings)">Like New (minimal/no markings)</option>
             <option value="Good (clean pages, light wear)">Good (clean pages, light wear)</option>
             <option value="Fair (heavy highlighting/shelf wear)">Fair (heavy highlighting/shelf wear)</option>
@@ -444,21 +445,21 @@
         </div>
         <div>
           <label for="sellPayout">Preferred Option</label>
-          <select id="sellPayout">
+          <select id="sellPayout" name="payout_option">
             <option value="Cash / Bank Transfer offer">Cash / Bank Transfer offer</option>
             <option value="Consignment (higher payout after sale)">Consignment (higher payout after sale)</option>
           </select>
         </div>
         <div>
           <label for="sellEmail">Your Email</label>
-          <input id="sellEmail" type="email" placeholder="you@example.com" required />
+          <input id="sellEmail" name="email" type="email" placeholder="you@example.com" required />
         </div>
         <div>
           <label for="sellCity">City / Suburb (NZ)</label>
-          <input id="sellCity" type="text" placeholder="e.g. Wellington, Auckland, Dunedin" required />
+          <input id="sellCity" name="city" type="text" placeholder="e.g. Wellington, Auckland, Dunedin" required />
         </div>
         <div class="full">
-          <button class="btn btn-primary" type="submit">Send Sell Request</button>
+          <button id="sellSubmitBtn" class="btn btn-primary" type="submit">Send Sell Request</button>
           <div id="sellFeedback" class="feedback" aria-live="polite"></div>
         </div>
       </form>
@@ -479,8 +480,12 @@
           <span>Subtotal (NZD)</span>
           <span id="cartSubtotal">$0.00 NZD</span>
         </div>
-        <button id="checkoutEmailBtn" class="btn btn-primary" style="width:100%; margin-bottom:8px;" type="button">
-          Email Order Request
+        <div style="margin-bottom:10px;">
+          <label for="orderEmailInput">Your Email for Order Confirmation</label>
+          <input id="orderEmailInput" type="email" placeholder="you@example.com" />
+        </div>
+        <button id="submitOrderBtn" class="btn btn-primary" style="width:100%; margin-bottom:8px;" type="button">
+          Submit Order Request
         </button>
         <button id="copyOrderBtn" class="btn btn-secondary" style="width:100%;" type="button">
           Copy Order Summary
@@ -495,7 +500,8 @@
   </footer>
 
   <script>
-    const ORDER_EMAIL = "orders.medbooksnz@gmail.com";
+    const WEB3FORMS_ACCESS_KEY = "52837ff2-6e14-44e5-9999-2521e86d8ce1";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
     const BOOKS = [
       {
@@ -740,6 +746,25 @@
       return lines.join("\n");
     }
 
+    async function sendToWeb3Forms(payload) {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          ...payload
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
+      }
+      return data;
+    }
+
     filtersEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-spec]");
       if (!btn) return;
@@ -790,16 +815,38 @@
       renderCart();
     });
 
-    document.getElementById("checkoutEmailBtn").addEventListener("click", () => {
+    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
       const feedback = document.getElementById("cartFeedback");
+      const customerEmail = document.getElementById("orderEmailInput").value.trim();
+      const submitBtn = document.getElementById("submitOrderBtn");
+
       if (!state.cart.length) {
         feedback.textContent = "Add at least one book first.";
         return;
       }
-      const subject = encodeURIComponent("Book Order Request - New & Used Medical Books NZ");
-      const body = encodeURIComponent(buildOrderSummaryText());
-      window.location.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
-      feedback.textContent = `Opened email draft to ${ORDER_EMAIL}.`;
+      if (!customerEmail) {
+        feedback.textContent = "Please enter your email so we can confirm availability.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      feedback.textContent = "Sending order request...";
+
+      try {
+        await sendToWeb3Forms({
+          subject: "New Order Request - New & Used Medical Books NZ",
+          from_name: "New & Used Medical Books NZ",
+          email: customerEmail,
+          message: buildOrderSummaryText()
+        });
+        feedback.textContent = "Order request sent! We will reply to your email shortly.";
+        state.cart = [];
+        renderCart();
+      } catch (err) {
+        feedback.textContent = `Could not send order (${err.message}). Try Copy Order Summary.`;
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {
@@ -808,12 +855,15 @@
         await navigator.clipboard.writeText(buildOrderSummaryText());
         feedback.textContent = "Order summary copied to clipboard.";
       } catch {
-        feedback.textContent = "Select and copy from your email draft.";
+        feedback.textContent = "Copy failed—select the items manually.";
       }
     });
 
-    document.getElementById("sellForm").addEventListener("submit", (e) => {
+    document.getElementById("sellForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const feedback = document.getElementById("sellFeedback");
+      const submitBtn = document.getElementById("sellSubmitBtn");
+
       const isbn = document.getElementById("sellIsbn").value.trim();
       const title = document.getElementById("sellTitle").value.trim();
       const condition = document.getElementById("sellCondition").value;
@@ -821,12 +871,27 @@
       const email = document.getElementById("sellEmail").value.trim();
       const city = document.getElementById("sellCity").value.trim();
 
-      const subject = encodeURIComponent(`Sell Textbook Request: ${title} (${isbn})`);
-      const body = encodeURIComponent(
-        `ISBN: ${isbn}\nTitle & Edition: ${title}\nCondition: ${condition}\nOption: ${payout}\nCity: ${city}\nSeller Email: ${email}`
-      );
-      window.location.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
-      document.getElementById("sellFeedback").textContent = `Opened sell request draft to ${ORDER_EMAIL}.`;
+      submitBtn.disabled = true;
+      feedback.textContent = "Sending sell request...";
+
+      try {
+        await sendToWeb3Forms({
+          subject: `Sell Textbook Request: ${title} (${isbn})`,
+          from_name: "New & Used Medical Books NZ",
+          email,
+          isbn,
+          book_title: title,
+          condition,
+          payout_option: payout,
+          city
+        });
+        feedback.textContent = "Sell request sent! Check your inbox for our response.";
+        e.target.reset();
+      } catch (err) {
+        feedback.textContent = `Could not send request (${err.message}). Please try again.`;
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     renderFilters();
