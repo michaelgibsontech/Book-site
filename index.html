@@ -49,7 +49,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Announcement Bar */
     .top-strip {
       background: #0b2532;
       color: rgba(255, 255, 255, 0.9);
@@ -64,7 +63,6 @@
       font-weight: 600;
     }
 
-    /* Glassmorphic Sticky Header */
     header {
       position: sticky;
       top: 0;
@@ -170,7 +168,6 @@
       font-size: 0.8rem;
     }
 
-    /* Editorial Hero */
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -319,7 +316,6 @@
       color: rgba(255, 255, 255, 0.8);
     }
 
-    /* Catalog Toolbar */
     .catalog-section {
       padding: 20px 0 48px;
     }
@@ -420,7 +416,6 @@
       color: #fff;
     }
 
-    /* Modern Book Grid */
     .book-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -452,7 +447,6 @@
       align-items: flex-start;
     }
 
-    /* Typographic Hardcover Preview */
     .cover-art {
       width: 76px;
       height: 104px;
@@ -535,7 +529,6 @@
       padding: 0 20px 20px;
     }
 
-    /* Segmented Condition Switcher */
     .cond-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -700,9 +693,8 @@
       cursor: not-allowed;
     }
 
-    /* Split Buyback Section */
     .buyback-section {
-      padding: 12px 0 56px;
+      padding: 12px 0 36px;
     }
 
     .buyback-card {
@@ -792,7 +784,37 @@
       color: var(--emerald-text);
     }
 
-    /* Slide-over Cart Drawer */
+    /* Info & Contact Strip */
+    .info-section {
+      padding: 0 0 56px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
     .backdrop {
       position: fixed;
       inset: 0;
@@ -881,7 +903,8 @@
 
     @media (max-width: 880px) {
       .hero,
-      .buyback-card {
+      .buyback-card,
+      .info-grid {
         grid-template-columns: 1fr;
       }
 
@@ -917,6 +940,7 @@
       <nav class="nav-menu">
         <a href="#catalog">Browse Catalog</a>
         <a href="#sell-books">Sell Your Books</a>
+        <a href="#store-info">Shipping &amp; Contact</a>
       </nav>
 
       <button class="cart-trigger" id="openCartBtn">
@@ -1045,6 +1069,29 @@
         </form>
       </div>
     </section>
+
+    <section class="info-section" id="store-info">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>NZ Courier &amp; Dispatch</h3>
+          <p>
+            Tracked courier shipping across New Zealand (urban and rural delivery supported). In-stock and secondhand orders dispatch within 1–2 business days; order-on-demand new titles typically dispatch in 4–7 business days.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Condition &amp; Edition Policy</h3>
+          <p>
+            New books are supplied in publisher condition. Secondhand books are graded prior to dispatch, and single-use digital access codes are not guaranteed on used copies unless explicitly stated.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Contact &amp; Trade Enquiries</h3>
+          <p>
+            Based in Wellington, New Zealand. For ISBN lookups, institutional/clinic orders, or publisher trade enquiries, email <strong>orders@newandusedmedbooks.co.nz</strong> (update once your domain is active).
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="backdrop" id="cartBackdrop" aria-hidden="true">
@@ -1070,8 +1117,8 @@
 
   <footer>
     <div class="footer-inner">
-      <span><strong>New &amp; Used Medical Books NZ</strong> · Wellington &amp; Nationwide Courier</span>
-      <span>Illustrative NZD catalog pricing for v2 storefront preview.</span>
+      <span><strong>New &amp; Used Medical Books NZ</strong> · Wellington, New Zealand</span>
+      <span>All prices in NZD · Tracked courier shipping nationwide</span>
     </div>
   </footer>
 
@@ -1218,7 +1265,7 @@
             }
           } else {
             priceVal = book.newPrice;
-            priceSub = "Brand new · GST incl.";
+            priceSub = "Brand new · NZD";
             if (book.newMode === "stock") {
               badgeHtml = `<span class="status-badge b-stock"><span class="dot"></span>New · In Stock (Next Day)</span>`;
               noteText = "Held in local NZ stock for next-business-day courier dispatch.";
@@ -1375,13 +1422,13 @@
         fb.textContent = "Add at least one textbook first.";
         return;
       }
-      fb.textContent = "Order list captured! Ready to wire into Web3Forms / Stripe checkout next.";
+      fb.textContent = "Order list captured! Ready to wire into live email delivery in Step 2.";
     });
 
     document.getElementById("tradeForm").addEventListener("submit", (e) => {
       e.preventDefault();
       document.getElementById("tradeFeedback").textContent =
-        "Trade-in request recorded! Ready to connect to your email or Supabase next.";
+        "Trade-in request recorded! Ready to wire into live email delivery in Step 2.";
       e.target.reset();
     });
 
