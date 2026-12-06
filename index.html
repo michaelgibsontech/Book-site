@@ -302,5 +302,1094 @@
 
     .pillar-list li {
       background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255
-                             
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .pillar-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .pillar-desc {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Catalog Toolbar */
+    .catalog-section {
+      padding: 20px 0 48px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid transparent;
+      background: var(--bg);
+      color: var(--ink-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: #e9eef2;
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Modern Book Grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      padding: 20px 20px 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    /* Typographic Hardcover Preview */
+    .cover-art {
+      width: 76px;
+      height: 104px;
+      flex-shrink: 0;
+      border-radius: 6px 10px 10px 6px;
+      padding: 10px 9px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -3px 0 0 rgba(0, 0, 0, 0.22) inset, 0 6px 14px rgba(15, 23, 42, 0.16);
+      position: relative;
+    }
+
+    .cover-ed {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .cover-short {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 0.86rem;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    .cover-pub {
+      font-size: 0.6rem;
+      opacity: 0.78;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .book-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .spec-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .isbn-label {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .book-title {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .book-author {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .card-body {
+      padding: 0 20px 20px;
+    }
+
+    /* Segmented Condition Switcher */
+    .cond-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .cond-opt {
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .cond-opt.active {
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09);
+    }
+
+    .cond-opt-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .cond-opt.active .cond-opt-label {
+      color: var(--ink);
+    }
+
+    .cond-opt-price {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .cond-opt.active .cond-opt-price {
+      color: var(--brand);
+    }
+
+    .fulfillment-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .b-stock {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+    }
+
+    .b-demand {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .b-used {
+      background: var(--brand-tint);
+      color: var(--brand);
+    }
+
+    .b-out {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .save-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald-text);
+    }
+
+    .cond-copy {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      min-height: 36px;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-display {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-main {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .price-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .add-cart-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .add-cart-btn:hover:not(:disabled) {
+      background: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .add-cart-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Split Buyback Section */
+    .buyback-section {
+      padding: 12px 0 56px;
+    }
+
+    .buyback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .buyback-info h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin: 10px 0 12px;
+    }
+
+    .buyback-info p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      margin: 0 0 20px;
+    }
+
+    .tier-cards {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tier-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .tier-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--emerald-text);
+    }
+
+    /* Slide-over Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: var(--surface);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .remove-link {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 26px 24px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .hero,
+      .buyback-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        padding: 28px 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    New Zealand Medical &amp; Health Science Textbooks · <strong>Next-day dispatch</strong> on local stock · Student buyback &amp; consignment
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">+</span>
+        <span class="brand-text">
+          <span class="brand-name">New &amp; Used Medical Books NZ</span>
+          <span class="brand-sub">Clinical · Nursing · Allied Health</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#catalog">Browse Catalog</a>
+        <a href="#sell-books">Sell Your Books</a>
+      </nav>
+
+      <button class="cart-trigger" id="openCartBtn">
+        <span>Order List</span>
+        <span class="cart-pill" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-main">
+        <div>
+          <span class="eyebrow">Aotearoa Medical Bookstore</span>
+          <h1>Essential medical texts, <em>new or pre-loved.</em></h1>
+          <p class="hero-lead">
+            Compare brand-new editions alongside verified secondhand student copies on a single page.
+            Core NZ clinical titles ship next business day, with order-on-demand sourcing across major medical publishers.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Browse Textbooks</a>
+          <a href="#sell-books" class="btn-secondary">Sell or Consign Used Books</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div>
+          <h2>How Our Hybrid Store Works</h2>
+          <ul class="pillar-list">
+            <li>
+              <span class="pillar-title">1. Local Core Stock (1–2 Days)</span>
+              <span class="pillar-desc">High-demand clinical &amp; anatomy staples kept on hand in NZ for rapid courier delivery.</span>
+            </li>
+            <li>
+              <span class="pillar-title">2. Order-on-Demand New (4–7 Days)</span>
+              <span class="pillar-desc">Specialist texts sourced directly from ANZ trade distributors once you order.</span>
+            </li>
+            <li>
+              <span class="pillar-title">3. Inspected Secondhand (Up to 50% Off)</span>
+              <span class="pillar-desc">Graded copies bought from NZ health-science students &amp; clinicians with clear edition notes.</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-head">
+        <div>
+          <h2>Textbook Catalog</h2>
+          <p>Switch between New and Secondhand on any title to compare pricing and dispatch times.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by textbook title, author, or 13-digit ISBN..."
+            aria-label="Search textbooks"
+          />
+        </div>
+        <div class="chip-group" id="specialtyFilters"></div>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+
+    <section class="buyback-section" id="sell-books">
+      <div class="buyback-card">
+        <div class="buyback-info">
+          <span class="eyebrow">Student &amp; Clinician Trade-In</span>
+          <h2>Turn finished textbooks back into cash.</h2>
+          <p>
+            Don't let last semester's books gather dust. Send us the ISBN and condition for a fast quote—ship anywhere in NZ.
+          </p>
+          <div class="tier-cards">
+            <div class="tier-item">
+              <strong>Instant Cash / Bank Transfer</strong>
+              Fast upfront payout once your book arrives and passes a quick condition check.
+            </div>
+            <div class="tier-item">
+              <strong>Higher-Return Consignment</strong>
+              We list, market, and ship your textbook—you earn a larger share when it sells.
+            </div>
+          </div>
+        </div>
+
+        <form id="tradeForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="tradeIsbn">ISBN &amp; Textbook Title</label>
+              <input id="tradeIsbn" type="text" required placeholder="e.g. 9780729599184 — Talley & O'Connor 10th Ed." />
+            </div>
+            <div class="field">
+              <label for="tradeCondition">Book Condition</label>
+              <select id="tradeCondition">
+                <option value="Like New">Like New (no highlighting/marks)</option>
+                <option value="Good">Good (light wear, clean pages)</option>
+                <option value="Fair">Fair (highlighting or cover wear)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tradeOption">Payout Option</label>
+              <select id="tradeOption">
+                <option value="Cash Offer">Fast Cash Offer</option>
+                <option value="Consignment">Consignment (Higher Return)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="tradeEmail">Your Email Address</label>
+              <input id="tradeEmail" type="email" required placeholder="you@example.co.nz" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top:16px; width:100%;">
+            Request Buyback / Consignment Quote
+          </button>
+          <div class="status-msg" id="tradeFeedback" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="drawer" aria-label="Order List Drawer">
+      <div>
+        <div class="drawer-head">
+          <h3>Your Order List</h3>
+          <button class="close-btn" id="closeCartBtn">Close</button>
+        </div>
+        <div id="cartItems"></div>
+      </div>
+
+      <div style="padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-bottom:12px;">
+          <span>Estimated Subtotal (NZD)</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button id="checkoutBtn" class="btn-primary" style="width:100%;">Submit Order Enquiry</button>
+        <div class="status-msg" id="cartFeedback" role="status"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span><strong>New &amp; Used Medical Books NZ</strong> · Wellington &amp; Nationwide Courier</span>
+      <span>Illustrative NZD catalog pricing for v2 storefront preview.</span>
+    </div>
+  </footer>
+
+  <script>
+    const BOOKS = [
+      {
+        id: "talley-10e",
+        shortCover: "Talley & O'Connor Clinical Exam",
+        editionTag: "10th Ed.",
+        publisher: "Elsevier",
+        coverBg: "linear-gradient(155deg, #0d5c63 0%, #09353c 100%)",
+        title: "Talley and O'Connor's Clinical Examination, 10th Ed.",
+        author: "Nicholas J. Talley & Simon O'Connor",
+        isbn: "9780729599184",
+        specialty: "Clinical Medicine",
+        newPrice: 259.00,
+        newMode: "stock",
+        usedPrice: 145.00,
+        usedAvailable: true,
+        usedNote: "Good condition, light corner wear. Hardcover only (no digital code)."
+      },
+      {
+        id: "ross-wilson-14e",
+        shortCover: "Ross & Wilson Anatomy",
+        editionTag: "14th Ed.",
+        publisher: "Elsevier",
+        coverBg: "linear-gradient(155deg, #1d4ed8 0%, #1e3a8a 100%)",
+        title: "Ross & Wilson Anatomy and Physiology in Health and Illness, 14th Ed.",
+        author: "Anne Waugh & Allison Grant",
+        isbn: "9780323834605",
+        specialty: "Anatomy & Nursing",
+        newPrice: 95.00,
+        newMode: "stock",
+        usedPrice: 52.00,
+        usedAvailable: true,
+        usedNote: "Like new student copy. Book only; online access code not included."
+      },
+      {
+        id: "grays-clinical",
+        shortCover: "Gray's Anatomy",
+        editionTag: "42nd Ed.",
+        publisher: "Elsevier",
+        coverBg: "linear-gradient(155deg, #334155 0%, #0f172a 100%)",
+        title: "Gray's Anatomy: The Anatomical Basis of Clinical Practice",
+        author: "Susan Standring",
+        isbn: "9780702077050",
+        specialty: "Anatomy & Nursing",
+        newPrice: 469.00,
+        newMode: "demand",
+        usedPrice: 240.00,
+        usedAvailable: true,
+        usedNote: "Clean reference copy, minor shelf marks on dust jacket."
+      },
+      {
+        id: "harrisons-22e",
+        shortCover: "Harrison's Internal Medicine",
+        editionTag: "22nd Ed.",
+        publisher: "McGraw Hill",
+        coverBg: "linear-gradient(155deg, #7c2d12 0%, #431407 100%)",
+        title: "Harrison's Principles of Internal Medicine (Vol. 1 & Vol. 2), 22nd Ed.",
+        author: "Joseph Loscalzo et al.",
+        isbn: "9781264268504",
+        specialty: "Clinical Medicine",
+        newPrice: 385.00,
+        newMode: "demand",
+        usedPrice: null,
+        usedAvailable: false,
+        usedNote: "No secondhand copy currently in stock — list yours below."
+      }
+    ];
+
+    const specialties = ["All", ...new Set(BOOKS.map((b) => b.specialty))];
+    let activeSpecialty = "All";
+    const selectedCondition = {};
+    let cart = [];
+
+    BOOKS.forEach((b) => {
+      selectedCondition[b.id] = b.usedAvailable ? "used" : "new";
+    });
+
+    const filtersEl = document.getElementById("specialtyFilters");
+    const gridEl = document.getElementById("bookGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderFilters() {
+      filtersEl.innerHTML = specialties
+        .map(
+          (sp) =>
+            `<button class="chip ${sp === activeSpecialty ? "active" : ""}" data-specialty="${sp}">${sp}</button>`
+        )
+        .join("");
+
+      filtersEl.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSpecialty = btn.dataset.specialty;
+          renderFilters();
+          renderBooks();
+        });
+      });
+    }
+
+    function renderBooks() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = BOOKS.filter((b) => {
+        const matchesSpec = activeSpecialty === "All" || b.specialty === activeSpecialty;
+        const matchesQuery =
+          !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.isbn.toLowerCase().includes(q);
+        return matchesSpec && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p style="color:var(--ink-muted);">No textbooks match that search or filter yet.</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map((book) => {
+          const cond = selectedCondition[book.id] || "new";
+          const isUsed = cond === "used";
+
+          let badgeHtml = "";
+          let savingsHtml = "";
+          let noteText = "";
+          let priceVal = null;
+          let priceSub = "";
+          let disabled = false;
+
+          if (isUsed) {
+            if (book.usedAvailable && book.usedPrice !== null) {
+              const saved = book.newPrice - book.usedPrice;
+              badgeHtml = `<span class="status-badge b-used"><span class="dot"></span>Secondhand · Ready to Ship</span>`;
+              savingsHtml = saved > 0 ? `<span class="save-tag">Save $${saved.toFixed(0)} NZD</span>` : "";
+              noteText = book.usedNote;
+              priceVal = book.usedPrice;
+              priceSub = `New RRP $${book.newPrice.toFixed(2)}`;
+            } else {
+              badgeHtml = `<span class="status-badge b-out"><span class="dot"></span>Secondhand · Out of Stock</span>`;
+              noteText = book.usedNote;
+              disabled = true;
+              priceSub = "Check New tab above";
+            }
+          } else {
+            priceVal = book.newPrice;
+            priceSub = "Brand new · GST incl.";
+            if (book.newMode === "stock") {
+              badgeHtml = `<span class="status-badge b-stock"><span class="dot"></span>New · In Stock (Next Day)</span>`;
+              noteText = "Held in local NZ stock for next-business-day courier dispatch.";
+            } else {
+              badgeHtml = `<span class="status-badge b-demand"><span class="dot"></span>New · Order-on-Demand (4–7 Days)</span>`;
+              noteText = "Ordered directly from ANZ trade distributor upon order confirmation.";
+            }
+          }
+
+          return `
+            <article class="book-card">
+              <div class="card-top">
+                <div class="cover-art" style="background:${book.coverBg};" aria-hidden="true">
+                  <span class="cover-ed">${book.editionTag}</span>
+                  <span class="cover-short">${book.shortCover}</span>
+                  <span class="cover-pub">${book.publisher}</span>
+                </div>
+
+                <div class="book-meta">
+                  <div class="tag-row">
+                    <span class="spec-pill">${book.specialty}</span>
+                    <span class="isbn-label">${book.isbn}</span>
+                  </div>
+                  <h3 class="book-title">${book.title}</h3>
+                  <p class="book-author">${book.author}</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="cond-switch" role="group" aria-label="Choose condition for ${book.title}">
+                  <button class="cond-opt ${!isUsed ? "active" : ""}" data-id="${book.id}" data-cond="new">
+                    <span class="cond-opt-label">New</span>
+                    <span class="cond-opt-price">$${book.newPrice.toFixed(2)}</span>
+                  </button>
+                  <button class="cond-opt ${isUsed ? "active" : ""}" data-id="${book.id}" data-cond="used">
+                    <span class="cond-opt-label">Secondhand</span>
+                    <span class="cond-opt-price">${book.usedAvailable ? "$" + book.usedPrice.toFixed(2) : "Out of stock"}</span>
+                  </button>
+                </div>
+
+                <div class="fulfillment-box">
+                  <div class="badge-row">
+                    ${badgeHtml}
+                    ${savingsHtml}
+                  </div>
+                  <p class="cond-copy">${noteText}</p>
+                </div>
+
+                <div class="card-footer">
+                  <div class="price-display">
+                    <span class="price-main">${priceVal !== null ? "$" + priceVal.toFixed(2) : "Unavailable"}</span>
+                    <span class="price-sub">${priceSub}</span>
+                  </div>
+                  <button
+                    class="add-cart-btn"
+                    ${disabled ? "disabled" : ""}
+                    data-add-id="${book.id}"
+                    data-add-cond="${cond}"
+                  >
+                    Add to Order
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      gridEl.querySelectorAll(".cond-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCondition[btn.dataset.id] = btn.dataset.cond;
+          renderBooks();
+        });
+      });
+
+      gridEl.querySelectorAll(".add-cart-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToCart(btn.dataset.addId, btn.dataset.addCond);
+        });
+      });
+    }
+
+    function addToCart(bookId, cond) {
+      const book = BOOKS.find((b) => b.id === bookId);
+      if (!book) return;
+      const price = cond === "used" ? book.usedPrice : book.newPrice;
+      if (price === null || price === undefined) return;
+
+      const existing = cart.find((item) => item.id === bookId && item.cond === cond);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: book.id, title: book.title, isbn: book.isbn, cond, price, qty: 1 });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = "$" + total.toFixed(2);
+
+      const itemsEl = document.getElementById("cartItems");
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p style="color:var(--ink-muted); margin-top:16px;">Your order list is empty.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart
+        .map(
+          (item, idx) => `
+            <div class="cart-row">
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">${item.title}</div>
+                <div style="font-size:0.8rem; color:var(--ink-muted);">
+                  ${item.cond === "used" ? "Secondhand" : "New"} · Qty ${item.qty} · $${(item.price * item.qty).toFixed(2)}
+                </div>
+              </div>
+              <button class="remove-link" data-remove="${idx}">Remove</button>
+            </div>
+          `
+        )
+        .join("");
+
+      itemsEl.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cart.splice(Number(btn.dataset.remove), 1);
+          renderCart();
+        });
+      });
+    }
+
+    const backdrop = document.getElementById("cartBackdrop");
+    function openCart() {
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+    }
+    function closeCart() {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const fb = document.getElementById("cartFeedback");
+      if (!cart.length) {
+        fb.textContent = "Add at least one textbook first.";
+        return;
+      }
+      fb.textContent = "Order list captured! Ready to wire into Web3Forms / Stripe checkout next.";
+    });
+
+    document.getElementById("tradeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("tradeFeedback").textContent =
+        "Trade-in request recorded! Ready to connect to your email or Supabase next.";
+      e.target.reset();
+    });
+
+    searchInput.addEventListener("input", renderBooks);
+
+    renderFilters();
+    renderBooks();
+    renderCart();
+  </script>
+</body>
+</html>
