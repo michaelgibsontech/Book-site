@@ -11,16 +11,14 @@
       --surface: #0b141c;
       --surface-alt: #101f2b;
       --surface-hover: #152838;
-      --catalog-bg: #f8fafc;
       --card-light: #ffffff;
-      --card-light-alt: #f1f5f9;
+      --card-light-alt: #f0fdfa;
       --ink-dark: #0f172a;
       --ink-muted: #475569;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: rgba(45, 212, 191, 0.22);
       --border-strong: rgba(45, 212, 191, 0.45);
-      --catalog-border: #cbd5e1;
       --accent: #14b8a6;
       --accent-bright: #2dd4bf;
       --accent-deep: #0f766e;
@@ -33,7 +31,6 @@
       --warn-light-text: #92400e;
       --radius: 14px;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      --catalog-shadow: 0 12px 32px rgba(2, 6, 9, 0.28);
       --glow: 0 0 24px rgba(45, 212, 191, 0.18);
     }
     *, *::before, *::after {
@@ -46,6 +43,7 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
+        radial-gradient(ellipse 78% 58% at 50% 42%, rgba(94, 234, 212, 0.34) 0%, rgba(20, 184, 166, 0.16) 44%, rgba(5, 10, 14, 0) 78%),
         radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.12), transparent 55%),
         var(--bg);
       color: var(--text);
@@ -190,7 +188,7 @@
       justify-content: center;
       gap: 14px;
       margin: 28px 0;
-      opacity: 0.9;
+      opacity: 0.95;
     }
     .koru-divider::before,
     .koru-divider::after {
@@ -198,30 +196,26 @@
       height: 1px;
       flex: 1;
       max-width: 360px;
-      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.35), transparent);
-    }
-    .koru-divider.light-band::before,
-    .koru-divider.light-band::after {
-      background: linear-gradient(90deg, transparent, rgba(15, 118, 110, 0.28), transparent);
+      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.45), transparent);
     }
     .koru-divider svg {
       width: 110px;
       height: 28px;
       overflow: visible;
-      filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.45));
+      filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.55));
     }
     main {
       max-width: 1120px;
-      margin: 16px auto 48px;
+      margin: 22px auto 48px;
       padding: 0 20px;
     }
     .catalog-section {
-      background: var(--catalog-bg);
-      color: var(--ink-dark);
-      border: 1px solid var(--catalog-border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: var(--catalog-shadow);
+      position: relative;
+      border-radius: 24px;
+      padding: 28px 24px;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 48%, rgba(153, 246, 228, 0.52) 0%, rgba(45, 212, 191, 0.26) 52%, rgba(13, 148, 136, 0.08) 82%, transparent 100%);
+      box-shadow: inset 0 0 48px rgba(5, 10, 14, 0.45);
     }
     .controls {
       display: flex;
@@ -235,9 +229,10 @@
       flex-wrap: wrap;
     }
     .catalog-section input[type="text"] {
-      background: var(--card-light);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--ink-dark);
-      border-color: var(--catalog-border);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      box-shadow: 0 4px 14px rgba(5, 10, 14, 0.2);
     }
     .catalog-section input[type="text"]::placeholder {
       color: #64748b;
@@ -260,11 +255,11 @@
     textarea:focus {
       outline: none;
       border-color: var(--accent-bright);
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
     }
     .catalog-section input[type="text"]:focus {
-      border-color: var(--accent-hover);
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+      border-color: var(--accent-deep);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.3);
     }
     .search-row input {
       flex: 1 1 280px;
@@ -275,22 +270,25 @@
       flex-wrap: wrap;
     }
     .chip {
-      background: var(--card-light);
-      color: var(--ink-muted);
-      border: 1px solid var(--catalog-border);
+      background: rgba(11, 20, 28, 0.78);
+      color: #e2e8f0;
+      border: 1px solid rgba(94, 234, 212, 0.35);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
+      backdrop-filter: blur(6px);
     }
     .chip:hover {
-      color: var(--ink-dark);
-      border-color: var(--accent-hover);
+      background: rgba(15, 118, 110, 0.85);
+      color: #ffffff;
+      border-color: #99f6e4;
     }
     .chip.active {
-      background: #ccfbf1;
+      background: #ffffff;
       color: var(--accent-deep);
-      border-color: var(--accent-hover);
+      border-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(5, 10, 14, 0.25);
     }
     .grid {
       display: grid;
@@ -300,10 +298,10 @@
     .book-card {
       background: var(--card-light);
       color: var(--ink-dark);
-      border: 1px solid #cbd5e1;
+      border: 1px solid rgba(153, 246, 228, 0.75);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 26px rgba(5, 10, 14, 0.28);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -311,8 +309,8 @@
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .book-card:hover {
-      border-color: var(--accent-hover);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      border-color: #ffffff;
+      box-shadow: 0 14px 32px rgba(5, 10, 14, 0.36), 0 0 18px rgba(94, 234, 212, 0.35);
       transform: translateY(-2px);
     }
     .specialty-tag {
@@ -344,7 +342,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       background: var(--card-light-alt);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #ccfbf1;
       padding: 4px;
       border-radius: 9px;
     }
@@ -367,8 +365,8 @@
       padding: 8px 10px;
       border-radius: 8px;
       background: var(--card-light-alt);
-      color: #334155;
-      border: 1px solid #e2e8f0;
+      color: #115e59;
+      border: 1px solid #ccfbf1;
     }
     .status-note.warn {
       background: var(--warn-light-bg);
@@ -475,7 +473,7 @@
         height: 120px;
       }
       .catalog-section {
-        padding: 16px;
+        padding: 16px 12px;
       }
     }
   </style>
@@ -640,7 +638,7 @@
     });
     // Inline koru SVG divider inserted between rows of book cards
     const KORU_ROW_DIVIDER_HTML = `
-      <div class="koru-divider light-band" aria-hidden="true" style="grid-column: 1 / -1; margin: 6px 0;">
+      <div class="koru-divider" aria-hidden="true" style="grid-column: 1 / -1; margin: 6px 0;">
         <svg viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M8 22 C24 22, 34 8, 50 8 C59 8, 65 14, 65 20 C65 25, 60 28, 56 27 C52 26, 51 22, 54 19 C56 17, 59 18, 59 20"
@@ -650,11 +648,11 @@
           />
           <path
             d="M112 10 C96 10, 86 24, 70 24 C61 24, 55 18, 55 12 C55 7, 60 4, 64 5 C68 6, 69 10, 66 13 C64 15, 61 14, 61 12"
-            stroke="#14b8a6"
+            stroke="#ccfbf1"
             stroke-width="2.2"
             stroke-linecap="round"
           />
-          <circle cx="60" cy="16" r="2" fill="#0d9488" />
+          <circle cx="60" cy="16" r="2.2" fill="#0f766e" />
         </svg>
       </div>
     `;
@@ -826,7 +824,7 @@
         return matchesSpec && matchesQuery;
       });
       if (!filtered.length) {
-        gridEl.innerHTML = `<p style="color:var(--ink-muted);">No books match that filter. Try clearing your search or submit a request below.</p>`;
+        gridEl.innerHTML = `<p style="color:#f1f5f9;">No books match that filter. Try clearing your search or submit a request below.</p>`;
         return;
       }
       const cardsHtml = filtered.map((book) => {
