@@ -486,7 +486,11 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#">
-        <img class="brand-logo site-logo-img" src="./logo.png" alt="New & Used Medical Books NZ Koru Logo" />
+        <img
+          class="brand-logo site-logo-img"
+          src="./logo.png"
+          alt="New & Used Medical Books NZ stacked books, stethoscope, and koru logo"
+        />
         <span>New & Used <span>Medical Books NZ</span></span>
       </a>
       <div class="nav-actions">
@@ -512,7 +516,11 @@
           <span class="hero-badge">Student Buyback & Consignment</span>
         </div>
       </div>
-      <img class="hero-emblem site-logo-img" src="./logo.png" alt="Turquoise koru and open medical book emblem" />
+      <img
+        class="hero-emblem site-logo-img"
+        src="./logo.png"
+        alt="Stacked medical books with stethoscope and turquoise koru base"
+      />
     </div>
   </section>
   <main>
@@ -525,7 +533,6 @@
       </div>
       <div id="bookGrid" class="grid"></div>
     </section>
-
     <!-- Turquoise Koru Divider between books and sell section -->
     <div class="koru-divider" aria-hidden="true">
       <svg viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -633,10 +640,10 @@
     const EMAILJS_PUBLIC_KEY = "XZAzxcqbEj53TosDk";
     const EMAILJS_SERVICE_ID = "service_gh8sxxe";
     const EMAILJS_TEMPLATE_ID = "template_iehr2ds";
-    // Replace with your live GitHub Pages / public HTTPS URL once uploaded
+    // Save your latest stacked-books & stethoscope logo as ./logo.png (or set a public HTTPS URL)
     const LOGO_URL = "./logo.png";
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-    // Apply LOGO_URL to site logo elements
+    // Apply LOGO_URL to all .site-logo-img elements (header brand logo & hero emblem)
     document.querySelectorAll(".site-logo-img").forEach((img) => {
       img.src = LOGO_URL;
     });
