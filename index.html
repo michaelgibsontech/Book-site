@@ -640,10 +640,10 @@
     const EMAILJS_PUBLIC_KEY = "XZAzxcqbEj53TosDk";
     const EMAILJS_SERVICE_ID = "service_gh8sxxe";
     const EMAILJS_TEMPLATE_ID = "template_iehr2ds";
-    // Save your latest stacked-books & stethoscope logo as ./logo.png (or set a public HTTPS URL)
+    // Save image_63afbd.png as ./logo.png beside this HTML file (or set a public HTTPS URL)
     const LOGO_URL = "./logo.png";
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-    // Apply LOGO_URL to all .site-logo-img elements (header brand logo & hero emblem)
+    // Apply LOGO_URL to all .site-logo-img elements
     document.querySelectorAll(".site-logo-img").forEach((img) => {
       img.src = LOGO_URL;
     });
